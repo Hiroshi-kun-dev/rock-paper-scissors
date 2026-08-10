@@ -1,5 +1,5 @@
-const humanScore = 0;
-const computerScore = 0;
+let humanScore = 0;
+let computerScore = 0;
 
 function getComputerChoice() {
   const choices = ["Rock", "Paper", "Scissors"];
@@ -14,10 +14,10 @@ function getHumanChoice() {
   return input;
 }
 
-let computer = getComputerChoice(); // Calls the getComputerChoice function and stores its value inside a string
-let human = getHumanChoice(); // Calls the getHumanChoice function and stores its value inside a string
+function playRound() {
+  let computerChoice = getComputerChoice(); // Calls the getComputerChoice function and stores its value inside a string
+  let humanChoice = getHumanChoice(); // Calls the getHumanChoice function and stores its value inside a string
 
-function playRound(computerChoice, humanChoice) {
   if (humanChoice === computerChoice) {
     console.log("It's a tie!");
   } else if (
@@ -26,9 +26,23 @@ function playRound(computerChoice, humanChoice) {
     (humanChoice === "Scissors" && computerChoice === "Paper")
   ) {
     console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+    humanScore++; // increments humanScore
   } else {
     console.log(`You lose! ${computerChoice} beats ${humanChoice}!`);
+    computerScore++; // increments computerScore
   }
 } // This function compares the two values computer and human and outputs the result after depending on the condition met
 
-console.log(playRound(computer, human));
+function playGame() {
+  for (let i = 0; i < 5; i++) {
+    playRound();
+  }
+
+  if (humanScore > computerScore) {
+    console.log("You win!");
+  } else if (humanScore < computerScore) {
+    console.log("You lose :(");
+  } else console.log("Tie!");
+}
+
+playGame();
